@@ -1,43 +1,51 @@
-# Astro Starter Kit: Minimal
+# jsanto.net
 
-```sh
-npm create astro@latest -- --template minimal
+Personal portfolio and resume site built with Astro and deployed to Cloudflare Workers.
+
+## Stack
+
+- [Astro](https://astro.build/) — static site generation
+- [Cloudflare Workers](https://workers.cloudflare.com/) — hosting
+- [Wrangler](https://developers.cloudflare.com/workers/wrangler/) — application deployment
+- [Terraform](https://www.terraform.io/) — Cloudflare infrastructure
+- GitHub Actions — CI/CD
+
+## Local development
+
+```bash
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Production build:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```bash
+npm run build
+npm run preview
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Deployment
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Wrangler deploys the built Astro site:
 
-Any static assets, like images, can be placed in the `public/` directory.
+```bash
+npm run build
+npx wrangler deploy --config wrangler.jsonc
+```
 
-## 🧞 Commands
+Terraform manages the Cloudflare infrastructure for `jsanto.net`:
 
-All commands are run from the root of the project, from a terminal:
+```bash
+cd terraform
+terraform init
+terraform plan
+terraform apply
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+CI/CD will run from GitHub on changes to the repository.
 
-## 👀 Want to learn more?
+## Resume
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The current resume is available at:
+
+`/resume`

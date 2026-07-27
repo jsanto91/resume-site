@@ -1,17 +1,191 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Experience from "../components/Experience.astro";
 
+const projects = [
+  {
+    title: "Infrastructure as Code",
+    description:
+      "Declarative infrastructure and deployment automation using Terraform.",
+    technologies: ["Terraform", "Cloudflare", "GitHub Actions"],
+    href: "#",
+  },
+  {
+    title: "Homelab",
+    description:
+      "A playground for Linux, containers, networking, monitoring, and questionable weekend decisions.",
+    technologies: ["Linux", "Docker", "Prometheus"],
+    href: "#",
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Jason Santo — Infrastructure & Reliability"
+  description="Infrastructure and reliability engineer focused on resilient systems, automation, and production operations."
+>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="Home">JS</a>
+
+    <nav>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+    </nav>
+
+    <a
+      class="header-link"
+      href="https://github.com/jsanto91"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      GitHub ↗
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">
+        Infrastructure · Reliability · Automation
+      </p>
+
+      <h1>
+        Jason Santo
+      </h1>
+
+      <p class="hero-description">
+        Infrastructure & Reliability Specialist focused on
+        resilient platforms, automation, and making production
+        considerably less exciting.
+      </p>
+
+      <div class="hero-actions">
+        <a class="button primary" href="#experience">
+          View experience
+        </a>
+
+        <a
+          class="button secondary"
+          href="https://github.com/jsanto91"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub ↗
+        </a>
+      </div>
+
+      <div class="hero-meta">
+        <div>
+          <strong>10+</strong>
+          <span>Years in technology</span>
+        </div>
+
+        <div>
+          <strong>Linux · Cloud · IaC</strong>
+          <span>Things I enjoy working with</span>
+        </div>
+
+        <div>
+          <strong>Toronto, ON</strong>
+          <span>Based in Your Location</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section about">
+      <p class="section-label">01 / About</p>
+
+      <div class="section-content about-grid">
+        <h2>
+          Infrastructure should be boring.
+          <br>
+          <span>Getting it there is the interesting part.</span>
+        </h2>
+
+        <div class="about-copy">
+          <p>
+            I'm an infrastructure and reliability engineer interested
+            in building systems that are predictable, observable, and
+            easy for other engineers to operate.
+          </p>
+
+          <p>
+            My work tends to live somewhere between Linux, cloud
+            infrastructure, automation, networking, observability,
+            and figuring out why something broke at 2:00 AM.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <Experience />
+
+    <section id="projects" class="section">
+      <p class="section-label">03 / Selected Projects</p>
+
+      <div class="projects-grid">
+        {
+          projects.map((project) => (
+            <a class="project-card" href={project.href}>
+              <div class="project-heading">
+                <h3>{project.title}</h3>
+                <span>↗</span>
+              </div>
+
+              <p>{project.description}</p>
+
+              <ul class="tech-list">
+                {project.technologies.map((technology) => (
+                  <li>{technology}</li>
+                ))}
+              </ul>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="contact">
+      <p class="section-label">04 / Contact</p>
+
+      <h2>Let's build something reliable.</h2>
+
+      <p>
+        The easiest way to reach me is by email or LinkedIn.
+      </p>
+
+      <div class="contact-links">
+        <a href="mailto:jason@jsanto.net">
+          Email ↗
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/jason-santo-477550a9/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn ↗
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© {new Date().getFullYear()} Jason Santo</span>
+
+    <span>Built with Astro · Deployed with Terraform</span>
+  </footer>
+<div class="deploy-bar">
+  <span>
+    Deployed via Cloudflare + Terraform
+  </span>
+
+  <a
+    href="https://github.com/jsanto/resume-site"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    View repository ↗
+  </a>
+</div>
+</BaseLayout>

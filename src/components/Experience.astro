@@ -1,0 +1,133 @@
+---
+import { experience } from "../data/experience";
+---
+
+<section id="experience" class="experience">
+  <p class="section-label">02 / Experience</p>
+
+  <div class="jobs">
+    {
+      experience.map((job) => (
+        <article class="job">
+          <div class="dates">
+            {job.start} — {job.end}
+          </div>
+
+          <div class="job-content">
+            <h2>{job.role}</h2>
+
+            <p class="company">{job.company}</p>
+
+            <p class="summary">{job.summary}</p>
+
+            <ul>
+              {job.highlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .experience {
+    padding: 9rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-label {
+    margin: 0 0 4rem;
+
+    color: var(--accent);
+
+    font-family:
+      "SFMono-Regular",
+      Consolas,
+      monospace;
+
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .jobs {
+    margin-left: min(20vw, 240px);
+  }
+
+  .job {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 3rem;
+
+    padding: 3.5rem 0;
+
+    border-top: 1px solid var(--border);
+  }
+
+  .job:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dates {
+    padding-top: 0.4rem;
+
+    color: var(--subtle);
+
+    font-family: monospace;
+    font-size: 0.78rem;
+  }
+
+  h2 {
+    margin: 0;
+
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+
+  .company {
+    margin: 0.5rem 0 1.5rem;
+
+    color: var(--accent);
+    font-size: 0.9rem;
+  }
+
+  .summary {
+    max-width: 680px;
+
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  ul {
+    max-width: 680px;
+
+    padding-left: 1.25rem;
+
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  li + li {
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 800px) {
+    .experience {
+      padding: 6rem 0;
+    }
+
+    .jobs {
+      margin-left: 0;
+    }
+
+    .job {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+</style>
