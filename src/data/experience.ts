@@ -19,7 +19,7 @@ export const experience: ExperienceItem[] = [
       "Sustained >99.999% measured core availability after redesigning network, virtualization and Linux infrastructure.",
       "Operate dozens of vital Linux servers and multiple production Kubernetes clusters, with ownership spanning monitoring, incident response and capacity planning.",
       "Reduced virtual-server provisioning time by ~50% through Ansible-based infrastructure-as-code.",
-      "Modernized production networking, identity and secrets management while serving as technical lead for a 4–5-person team."
+      "Modernized production networking, identity and secrets management while serving as technical lead for a 4–5-person team.",
     ],
   },
   {

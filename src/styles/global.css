@@ -157,21 +157,14 @@ footer {
   display: flex;
   flex-direction: column;
 
-  padding:
-    clamp(4.5rem, 8vh, 7rem)
-    0
-    4rem;
+  padding: clamp(4.5rem, 8vh, 7rem) 0 4rem;
 }
 
 .eyebrow,
 .section-label {
   color: var(--accent);
 
-  font-family:
-    "SFMono-Regular",
-    Consolas,
-    "Liberation Mono",
-    monospace;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
   font-size: 0.76rem;
   font-weight: 600;
@@ -471,15 +464,11 @@ footer {
 
   color: var(--muted);
 
-  font-family:
-    "SFMono-Regular",
-    Consolas,
-    monospace;
+  font-family: "SFMono-Regular", Consolas, monospace;
 
   font-size: 0.7rem;
 
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 }
 
 .deploy-bar a {
